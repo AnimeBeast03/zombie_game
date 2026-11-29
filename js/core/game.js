@@ -81,7 +81,7 @@ export const game = {
             if (this.devMode) {
                 this.debug(20,20);
                 player.debug(500,250);
-                joystick.debug(150,300);
+                joystick.debug(joystick.baseX,joystick.baseY);
                 touch.debug();
                 camera.debug(20,60);
             }

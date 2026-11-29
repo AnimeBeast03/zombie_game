@@ -17,24 +17,42 @@ export const canvas = {
     // Canvas Initiation Function
     initialize(string) {
         if (string === "start") {
+
+            // screen dimentions
+            const width = window.screen.width; //1000
+            const height = window.screen.height; //450
             
             // Enable Canvas Visibility
             this.container.style.display = "block";
             
-            // Enable Fullscreen Orientation
-            this.container.requestFullscreen();
-            screen.orientation.lock("landscape");
+            // try Fullscreen mode
+            this.container.requestFullscreen().
+                then(()=>{screen.orientation.lock("landscape");}).
+                catch(()=>{console.warn("Fullscreen Not Supported");});
             
             // Resize Canvas
-            this.self.height = window.outerWidth; //1000
-            this.self.width = window.outerHeight; //450
+            if (height > width) {
+                // invert dimentions for portrait devices
+                this.self.height = width;
+                this.self.width = height;
+            } else {
+                // normal resizing
+                this.self.height = height;
+                this.self.width = width;
+            }
+
+            // get canvas scale
+            this.scaleX = this.self.width/1000;
+            this.scaleY = this.self.height/450;
+
+            // disable image smoothing
             this.ctx.imageSmoothingEnabled = false;
 
         } else if (string === "stop") {
             
             // Disable Fullscreen Orientation
-            document.exitFullscreen();
-            
+            document.exitFullscreen().catch(()=>{});
+
             // Disable Canvas Visibility
             this.container.style.display = "none";
         }

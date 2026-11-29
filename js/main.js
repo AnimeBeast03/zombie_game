@@ -11,8 +11,12 @@ const devModeBtn = document.getElementById("devMode_btn");
 
 
 // Start and Stop Button functioning
-startBtn.addEventListener("click",()=>{game.start();});
-stopBtn.addEventListener("click",()=>{game.stop();});
+startBtn.addEventListener("click",()=>{
+    game.start();
+});
+stopBtn.addEventListener("click",()=>{
+    game.stop();
+});
 devModeBtn.addEventListener("click",()=>{
     if(game.devMode) {
         game.devMode = false;
