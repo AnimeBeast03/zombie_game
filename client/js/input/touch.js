@@ -12,7 +12,7 @@ export const touch = {
 
     
     // dev mode
-    debug() {
+    debug(x,y) {
         // define text style
         canvas.ctx.font = "15px Arial";
         canvas.ctx.fillStyle = "white";
@@ -30,6 +30,8 @@ export const touch = {
             canvas.ctx.fillText("PosX : " + t.x,t.x,t.y+15);
             canvas.ctx.fillText("PosY : " + t.y,t.x,t.y+30);
         }
+        // display array length
+        canvas.ctx.fillText("Total touches : " + this.list.filter(Boolean).length,x,y);
     },
 }
 
