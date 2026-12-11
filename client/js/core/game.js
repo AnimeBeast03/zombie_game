@@ -18,6 +18,7 @@ export const game = {
     devMode : false,
     lastTime : performance.now(),
     deltaTime : 0,
+    animationFrameId : null,
 
     
     // Game Start Function
@@ -27,7 +28,7 @@ export const game = {
         websocket.connect();
         this.isStarted = true;
         this.lastTime = performance.now();
-        requestAnimationFrame((time) => this.loop(time));
+        this.animationFrameId = requestAnimationFrame((time) => this.loop(time));
     },
 
     
@@ -36,12 +37,14 @@ export const game = {
         canvas.initialize("stop");
         websocket.disconnect();
         this.isStarted = false;
+        cancelAnimationFrame(this.animationFrameId);
+        this.animationFrameId = null;
     },
 
     
     // Calculate Time Function
     update_time(time) {
-        this.deltaTime = time - this.lastTime;
+        this.deltaTime = Math.min(time - this.lastTime, 50);
         this.lastTime = time;
     },
 
@@ -82,12 +85,12 @@ export const game = {
                 this.debug(20,20);
                 player.debug(500,250);
                 joystick.debug(joystick.baseX,joystick.baseY);
-                touch.debug();
+                touch.debug(20,40);
                 camera.debug(20,60);
             }
         
             // Repeat Everything
-            requestAnimationFrame((time) => this.loop(time));
+            this.animationFrameId = requestAnimationFrame((time) => this.loop(time));
         }
     }
 }
