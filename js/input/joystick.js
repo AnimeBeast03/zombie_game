@@ -42,34 +42,39 @@ export const joystick = {
         this.baseY = this.y * canvas.scaleY;
         this.knobX = this.baseX;
         this.knobY = this.baseY;
-
-        // detect touch inputs --- AI Debug
-        // If joystick already has a controlling finger
-        if (this.touchId !== null) {
-            // Check whether that finger still exists
-            if (touch.list[this.touchId]) {
-                this.isOn = true;
-            } else {
-                // Finger released
-                this.isOn = false;
-                this.touchId = null;
-                this.distance = 0;
-            }
-        } else {
-            // Look for a new finger inside joystick radius
-            for (let [i, t] of touch.list.entries()) {
-                // skip if finger not detected
-                if (!t) continue;
+        
+        // detect touch inputs
+        for(let [i,t] of touch.list.entries()) {
+            // if touched on screen
+            if (t) {
+                
                 // calculate distance
                 let dx = t.x - this.baseX;
                 let dy = t.y - this.baseY;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                // check if finger is in radius
+                let distance = Math.sqrt(dx*dx+dy*dy);
+                
+                // if touched inside joystick radius
                 if (distance <= this.maxDistance) {
-                    this.touchId = i;
+                    // lock the targeted finger
                     this.isOn = true;
+                    if (this.touchId === null) {
+                        this.touchId = i;
+                    }
                     break;
+                    
+                // stop only if target touch is finished
+                } else {
+                    if (this.touchId !== null) {
+                        break;
+                    }
+                    this.isOn = false;
+                    this.touchId = null;
                 }
+                
+            // if no touches on screen stop the joystick
+            } else {
+                this.isOn = false;
+                this.touchId = null;
             }
         }
         
@@ -93,10 +98,11 @@ export const joystick = {
                     this.knobX = t.x;
                     this.knobY = t.y;
                 }
+                
             }
         }
+        
     },
-
 
     
     // draw joystick function
@@ -126,7 +132,6 @@ export const joystick = {
     },
 
 
-    
     // dev Mode 
     debug(x,y) {
         canvas.ctx.font = "15px Arial";

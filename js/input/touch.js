@@ -2,6 +2,7 @@
 import {canvas} from "./../utils/canvas.js";
 
 
+
 // all touch input related stuff
 export const touch = {
 
@@ -11,7 +12,7 @@ export const touch = {
 
     
     // dev mode
-    debug(x,y) {
+    debug() {
         // define text style
         canvas.ctx.font = "15px Arial";
         canvas.ctx.fillStyle = "white";
@@ -29,24 +30,6 @@ export const touch = {
             canvas.ctx.fillText("PosX : " + t.x,t.x,t.y+15);
             canvas.ctx.fillText("PosY : " + t.y,t.x,t.y+30);
         }
-        // display array length
-        canvas.ctx.fillText("Total touches : " + this.list.filter(Boolean).length,x,y);
-    },
-
-
-    // helps get accurate touch position
-    getTouchPosition(t) {
-        // get actuall canvas size
-        const rect = canvas.self.getBoundingClientRect();
-        // check if canvas gets disabled
-        if (!rect.width || !rect.height) {
-            return null;
-        }
-        // calculate and return the position
-        return {
-            x: (t.clientX - rect.left) * (canvas.self.width / rect.width),
-            y: (t.clientY - rect.top) * (canvas.self.height / rect.height)
-        };
     },
 }
 
@@ -56,22 +39,18 @@ export const touch = {
 canvas.self.addEventListener("touchstart",(e)=>{
     e.preventDefault();
     for (let t of e.touches) {
-        const pos = touch.getTouchPosition(t);
-        if (pos) {
-            touch.list[t.identifier] = pos;
-        } else {
-            delete touch.list[t.identifier];
+        touch.list[t.identifier] = {
+            x: t.clientX,
+            y: t.clientY,
         }
     }
 });
 canvas.self.addEventListener("touchmove",(e)=>{
     e.preventDefault();
     for (let t of e.touches) {
-        const pos = touch.getTouchPosition(t);
-        if (pos) {
-            touch.list[t.identifier] = pos;
-        } else {
-            delete touch.list[t.identifier];
+        touch.list[t.identifier] = {
+            x: t.clientX,
+            y: t.clientY,
         }
     }
 });
