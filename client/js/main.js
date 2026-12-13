@@ -17,6 +17,7 @@ startBtn.addEventListener("click",()=>{
 stopBtn.addEventListener("click",()=>{
     game.stop();
 });
+// Dev Mode finctionability
 devModeBtn.addEventListener("click",()=>{
     if(game.devMode) {
         game.devMode = false;
@@ -26,5 +27,14 @@ devModeBtn.addEventListener("click",()=>{
         game.devMode = true;
         devModeBtn.innerHTML = "DevMode Onn";
         devModeBtn.style.backgroundColor = "green";
+    }
+});
+
+
+
+// reset timeframe when page is loaded
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        game.lastTime = performance.now();
     }
 });
